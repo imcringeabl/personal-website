@@ -187,6 +187,27 @@ def test_ac04_projects_and_external_links(built_site, base_url, new_page, lang):
                 assert href.rstrip("/") == GITHUB, f"{f.relative_to(PUBLIC)}: external link {href}"
 
 
+# ------------------------------------------------------------------ AC-12 / FR-03, FR-05, FR-06 (added by the author)
+@pytest.mark.parametrize("lang", LANGS)
+def test_ac12_learning_life_plans_content(built_site, base_url, new_page, lang):
+    page = new_page(1280, 800)
+    page.goto(f"{base_url}/{lang}/learning.html")
+    done = page.locator("#completed-title + ul > li")
+    assert done.count() == 3, "Learning must list the 3 completed subjects"
+    for i in range(3):
+        text = done.nth(i).locator("p").inner_text().strip()
+        assert text and len(text.split()) <= 40, f"subject {i}: description missing or > 40 words"
+    page.goto(f"{base_url}/{lang}/life.html")
+    assert page.locator("#interests-title + ul > li").count() >= 2
+    assert page.locator("#hobbies-title + ul > li").count() >= 3
+    assert page.locator("#activities-title + ul > li").count() >= 2
+    page.goto(f"{base_url}/{lang}/plans.html")
+    assert page.locator("ol.plans > li").count() >= 2
+    page.goto(f"{base_url}/{lang}/index.html")
+    intro = " ".join(page.locator(".hero p:not(.kicker):not(.facts)").all_inner_texts())
+    assert intro.strip() and len(intro.split()) <= 60, "home introduction missing or > 60 words (FR-01)"
+
+
 # ------------------------------------------------------------------ AC-05 / NFR-01 / FR-01
 @pytest.mark.parametrize("path", ALL_PAGES + ["/404.html"])
 def test_ac05_mobile_360_menu_and_no_horizontal_scroll(built_site, base_url, new_page, path):
