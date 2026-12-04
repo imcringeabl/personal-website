@@ -36,17 +36,41 @@
       "cta_projects": "See projects",
       "cta_contact": "Contact me",
       "facts_label": "Quick facts",
-      "facts": ["KBTU", "Information Systems", "Almaty"],
+      "facts": [
+        "KBTU",
+        "Information Systems",
+        "Almaty"
+      ],
       "photo_alt": "Portrait of Abylaikhan Kamaliyev against a blurred city at night",
       "interests_heading": "Interests",
-      "interests": ["Data analytics", "Machine learning", "Web security"],
+      "interests": [
+        "Data analytics",
+        "Machine learning",
+        "Web security"
+      ],
       "tools_heading": "Tools",
-      "tools": ["Python", "SQL", "Power BI", "Excel", "C++", "Java"],
+      "tools": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Excel",
+        "C++",
+        "Java"
+      ],
       "cards_heading": "On this site",
       "cards": {
-        "education": {"title": "Education", "text": "KBTU, the Information Systems major and my previous school."},
-        "projects": {"title": "Projects", "text": "Study, team and competition projects: web apps and a data/ML solution."},
-        "plans": {"title": "Plans", "text": "Where I want to grow next: data analytics and machine learning."}
+        "education": {
+          "title": "Education",
+          "text": "KBTU, the Information Systems major and my previous school."
+        },
+        "projects": {
+          "title": "Projects",
+          "text": "Study, team and competition projects: web apps and a data/ML solution."
+        },
+        "plans": {
+          "title": "Plans",
+          "text": "Where I want to grow next: data analytics and machine learning."
+        }
       }
     },
     "education": {
@@ -57,10 +81,22 @@
       "uni_heading": "University",
       "uni_name": "Kazakh-British Technical University (KBTU)",
       "uni_rows": [
-        {"label": "Major", "value": "Information Systems"},
-        {"label": "Year of study", "value": "3rd year"},
-        {"label": "Studying since", "value": "2024"},
-        {"label": "City", "value": "Almaty"}
+        {
+          "label": "Major",
+          "value": "Information Systems"
+        },
+        {
+          "label": "Year of study",
+          "value": "3rd year"
+        },
+        {
+          "label": "Studying since",
+          "value": "2024"
+        },
+        {
+          "label": "City",
+          "value": "Almaty"
+        }
       ],
       "school_heading": "School",
       "school_name": "School-gymnasium No. 200",
@@ -73,15 +109,33 @@
       "intro": "Subjects I have completed at KBTU and courses I am taking now.",
       "completed_heading": "Completed subjects",
       "completed": [
-        {"name": "Statistics", "text": "Descriptive statistics, probability and common distributions, sampling, estimation and hypothesis testing — the basis for working with data."},
-        {"name": "Object-Oriented Programming", "text": "Classes and objects, encapsulation, inheritance, polymorphism and interfaces, and how to structure a program from cooperating objects."},
-        {"name": "Databases", "text": "The relational model, ER modelling and normalisation, writing SQL queries, and the basics of transactions and integrity constraints."}
+        {
+          "name": "Statistics",
+          "text": "Descriptive statistics, probability and common distributions, sampling, estimation and hypothesis testing — the basis for working with data."
+        },
+        {
+          "name": "Object-Oriented Programming",
+          "text": "Classes and objects, encapsulation, inheritance, polymorphism and interfaces, and how to structure a program from cooperating objects."
+        },
+        {
+          "name": "Databases",
+          "text": "The relational model, ER modelling and normalisation, writing SQL queries, and the basics of transactions and integrity constraints."
+        }
       ],
       "progress_heading": "In progress",
       "progress": [
-        {"name": "Software Engineering", "text": "Requirements, software design and UML, testing and agile processes."},
-        {"name": "Advanced Statistics", "text": "Statistical inference at a more formal level: estimators, confidence intervals, hypothesis tests and resampling methods."},
-        {"name": "Cisco NetAcad Cybersecurity Essentials", "text": "An online course on threats, network defence, access control, firewalls and cryptography."}
+        {
+          "name": "Software Engineering",
+          "text": "Requirements, software design and UML, testing and agile processes."
+        },
+        {
+          "name": "Advanced Statistics",
+          "text": "Statistical inference at a more formal level: estimators, confidence intervals, hypothesis tests and resampling methods."
+        },
+        {
+          "name": "Cisco NetAcad Cybersecurity Essentials",
+          "text": "An online course on threats, network defence, access control, firewalls and cryptography."
+        }
       ]
     },
     "projects": {
@@ -96,7 +150,11 @@
           "name": "Student Marketplace",
           "context": "KBTU team project",
           "text": "A web app where KBTU students can buy and sell things to each other.",
-          "stack": ["Python", "Flask", "SQLite"],
+          "stack": [
+            "Python",
+            "Flask",
+            "SQLite"
+          ],
           "role": "Architecture and security",
           "points": [
             "Registration only with a KBTU e-mail address",
@@ -110,7 +168,10 @@
           "name": "FlashLearn",
           "context": "Study project",
           "text": "A flashcard app for learning: users register and create, edit and delete their own cards.",
-          "stack": ["Django REST Framework", "Angular 17"],
+          "stack": [
+            "Django REST Framework",
+            "Angular 17"
+          ],
           "role": "Developer",
           "points": [
             "User registration",
@@ -121,7 +182,9 @@
           "name": "EduFlow",
           "context": "Lab assignment",
           "text": "The front end of an online course platform.",
-          "stack": ["Angular 17"],
+          "stack": [
+            "Angular 17"
+          ],
           "role": "Front-end developer",
           "points": []
         },
@@ -129,7 +192,11 @@
           "name": "Daytracker",
           "context": "Web app",
           "text": "A social productivity app that brings planning tools and communication together.",
-          "stack": ["Next.js 14", "Prisma", "PostgreSQL"],
+          "stack": [
+            "Next.js 14",
+            "Prisma",
+            "PostgreSQL"
+          ],
           "role": "Developer",
           "points": [
             "Pomodoro timer",
@@ -142,7 +209,11 @@
           "name": "Mastercard Data Quest 2026 solution",
           "context": "Competition",
           "text": "The task was to find “hidden entrepreneurs” among cardholders using transaction data.",
-          "stack": ["Python", "HistGradientBoostingClassifier", "Power BI"],
+          "stack": [
+            "Python",
+            "HistGradientBoostingClassifier",
+            "Power BI"
+          ],
           "role": "ML pipeline and Power BI report",
           "points": [
             "A machine learning pipeline in Python based on HistGradientBoostingClassifier",
@@ -160,16 +231,52 @@
       "intro": "Outside of lectures: what I do in my free time and what I take part in.",
       "hobbies_heading": "Hobbies",
       "hobbies": [
-        {"name": "Coffee", "text": "I like making coffee at home."},
-        {"name": "PC games", "text": "I play PC games in my free time."},
-        {"name": "Sport", "text": "I do workouts at home."}
+        {
+          "name": "Coffee",
+          "text": "I like making coffee at home."
+        },
+        {
+          "name": "PC games",
+          "text": "I play PC games in my free time."
+        },
+        {
+          "name": "Sport",
+          "text": "I do workouts at home."
+        }
       ],
       "activities_heading": "Achievements and activities",
       "activities": [
-        {"name": "Mastercard Data Quest 2026", "text": "Took part in the competition with a machine learning solution."},
-        {"name": "Cisco NetAcad Cybersecurity Essentials", "text": "Currently taking this cybersecurity course."},
-        {"name": "PortSwigger Web Security Academy", "text": "Practising hands-on web-security labs."},
-        {"name": "Student Marketplace", "text": "Responsible for security in a KBTU team project."}
+        {
+          "name": "Mastercard Data Quest 2026",
+          "text": "Took part in the competition with a machine learning solution."
+        },
+        {
+          "name": "Cisco NetAcad Cybersecurity Essentials",
+          "text": "Currently taking this cybersecurity course."
+        },
+        {
+          "name": "PortSwigger Web Security Academy",
+          "text": "Practising hands-on web-security labs."
+        },
+        {
+          "name": "Student Marketplace",
+          "text": "Responsible for security in a KBTU team project."
+        }
+      ],
+      "interests_heading": "Academic and professional interests",
+      "interests": [
+        {
+          "name": "Data analytics",
+          "text": "Cleaning data, finding patterns and explaining them with SQL, Python and Power BI."
+        },
+        {
+          "name": "Machine learning",
+          "text": "Building and honestly evaluating models — including spotting problems like data leakage."
+        },
+        {
+          "name": "Web security",
+          "text": "How web apps are attacked and defended; I practise on security labs and apply it in team projects."
+        }
       ]
     },
     "plans": {
@@ -178,10 +285,22 @@
       "h1": "Plans",
       "intro": "What I want to work towards in the coming years.",
       "items": [
-        {"name": "Data analyst / ML engineer", "text": "Grow as a data analyst and machine learning engineer."},
-        {"name": "Portfolio project", "text": "Build a data/ML portfolio project — from raw data to a working model and a report."},
-        {"name": "Statistics and cybersecurity", "text": "Keep learning statistics and cybersecurity."},
-        {"name": "Internship or job", "text": "Get an internship or a job in data."}
+        {
+          "name": "Data analyst / ML engineer",
+          "text": "Grow as a data analyst and machine learning engineer."
+        },
+        {
+          "name": "Portfolio project",
+          "text": "Build a data/ML portfolio project — from raw data to a working model and a report."
+        },
+        {
+          "name": "Statistics and cybersecurity",
+          "text": "Keep learning statistics and cybersecurity."
+        },
+        {
+          "name": "Internship or job",
+          "text": "Get an internship or a job in data."
+        }
       ],
       "cta_text": "If you have an internship in data, I would be glad to hear from you.",
       "cta_link": "Get in touch"
@@ -214,7 +333,7 @@
       "fallback_text": "If nothing opens, write directly to",
       "privacy_heading": "Privacy",
       "privacy": [
-        "This site uses no cookies and no trackers.",
+        "This site's own code sets no cookies and uses no trackers. The free hosting provider (InfinityFree) may set one technical cookie (__test) to block bots.",
         "Only your language choice is saved, in your own browser (localStorage). It is never sent to a server.",
         "The contact form sends nothing to a server: it only opens your e-mail program, and you decide whether to send the message."
       ]

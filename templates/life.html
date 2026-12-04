@@ -5,6 +5,18 @@
   <p class="lead">{{ p.intro }}</p>
 </header>
 
+<section class="section reveal" aria-labelledby="interests-title">
+  <h2 id="interests-title">{{ p.interests_heading }}</h2>
+  <ul class="cards">
+    {% for item in p.interests %}
+    <li class="card">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
 <section class="section reveal" aria-labelledby="hobbies-title">
   <h2 id="hobbies-title">{{ p.hobbies_heading }}</h2>
   <ul class="cards">
