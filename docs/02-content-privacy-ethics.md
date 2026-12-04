@@ -38,7 +38,7 @@ No certificates, third-party photographs, logos or external images are used.
 | Personal Gmail | Private | Not needed; reduces spam and account-takeover risk |
 | Phone number | Omitted | Not required, high misuse risk |
 | Home address | Omitted | Forbidden by the brief |
-| Student ID | Omitted | Private identifier (used only in the hosting subdomain if the author chooses it) |
+| Student ID | Omitted | Private identifier — also not used in the hosting subdomain (decision after review E1) |
 | Grades, GPA, transcripts, documents | Omitted | Forbidden by the brief |
 | Job / employer | Omitted | Not related to the brief; private |
 | Date of birth, age | Omitted | Not needed |
