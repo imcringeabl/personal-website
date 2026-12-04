@@ -1,0 +1,57 @@
+# .htaccess for InfinityFree (Apache). Copied to public/ by build.py.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ---------- UTF-8 everywhere (Kazakh letters ә ғ қ ң ө ұ ү һ і)
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .html .css .js .txt
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType text/javascript .js
+</IfModule>
+
+# ---------- force HTTPS (InfinityFree terminates TLS in front of Apache, so check X-Forwarded-Proto too)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---------- custom 404 (three languages)
+ErrorDocument 404 /404.html
+
+# ---------- security headers
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # HSTS starts short (5 min) until HTTPS is verified on the live host; raise to 15552000 after (review R-05)
+  Header always set Strict-Transport-Security "max-age=300"
+  Header unset X-Powered-By
+</IfModule>
+
+# ---------- caching (CSS/JS/images carry ?v=<hash>, so they can be cached long)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ---------- do not serve hidden files or build leftovers
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
