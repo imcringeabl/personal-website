@@ -1,43 +1,14 @@
 {% extends "base.html" %}
+{% import "_macros.html" as m %}
 {% block content %}
 <header class="page-header">
   <h1>{{ p.h1 }}</h1>
   <p class="lead">{{ p.intro }}</p>
 </header>
 
-<section class="section reveal" aria-labelledby="interests-title">
-  <h2 id="interests-title">{{ p.interests_heading }}</h2>
-  <ul class="cards">
-    {% for item in p.interests %}
-    <li class="card">
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.text }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+{{ m.card_section("interests", p.interests_heading, p.interests, "cards") }}
 
-<section class="section reveal" aria-labelledby="hobbies-title">
-  <h2 id="hobbies-title">{{ p.hobbies_heading }}</h2>
-  <ul class="cards">
-    {% for item in p.hobbies %}
-    <li class="card">
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.text }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+{{ m.card_section("hobbies", p.hobbies_heading, p.hobbies, "cards") }}
 
-<section class="section reveal" aria-labelledby="activities-title">
-  <h2 id="activities-title">{{ p.activities_heading }}</h2>
-  <ul class="stack-list">
-    {% for item in p.activities %}
-    <li class="card">
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.text }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+{{ m.card_section("activities", p.activities_heading, p.activities, "stack-list") }}
 {% endblock %}

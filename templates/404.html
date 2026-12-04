@@ -1,16 +1,12 @@
+{% import "_macros.html" as m %}
 {% set en = langs[site.default_lang] %}
 <!DOCTYPE html>
 <html lang="{{ site.default_lang }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+{% call m.head(prefix) %}
   <title>404 — {% for l in site.languages %}{{ langs[l.code].notfound.title }}{% if not loop.last %} · {% endif %}{% endfor %}</title>
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="{{ asset('img/favicon.svg', prefix) }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ asset('css/style.css', prefix) }}">
-  <script src="{{ asset('js/main.js', prefix) }}" defer></script>
-</head>
+{% endcall %}
 <body class="page-404">
   <a class="skip-link" href="#main">{% for l in site.languages %}<span lang="{{ l.code }}">{{ langs[l.code].ui.skip }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</a>
 

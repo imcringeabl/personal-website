@@ -1,0 +1,33 @@
+{#- Shared Jinja2 macros. Import with: {% import "_macros.html" as m %} -#}
+
+{#- <head> with the assets shared by every page (charset, viewport, favicon,
+    stylesheet, deferred script). Page-specific tags go in the call block:
+    {% call m.head(prefix) %}<title>…</title>{% endcall %} -#}
+{% macro head(prefix) %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{{ caller().rstrip() }}
+  <link rel="icon" href="{{ asset('img/favicon.svg', prefix) }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('css/style.css', prefix) }}">
+  <script src="{{ asset('js/main.js', prefix) }}" defer></script>
+</head>
+{% endmacro %}
+
+{#- Section with an h2 heading and a list of {name, text} cards.
+    id         -> section aria-labelledby / h2 id "<id>-title"
+    list_class -> class of the <ul> ("cards", "stack-list")
+    badge      -> optional {"text": ..., "class": ...} shown after each name -#}
+{% macro card_section(id, heading, items, list_class, badge=none) %}
+<section class="section reveal" aria-labelledby="{{ id }}-title">
+  <h2 id="{{ id }}-title">{{ heading }}</h2>
+  <ul class="{{ list_class }}">
+    {% for item in items %}
+    <li class="card">
+      <h3>{{ item.name }}{% if badge %} <span class="{{ badge.class }}">{{ badge.text }}</span>{% endif %}</h3>
+      <p>{{ item.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{%- endmacro %}

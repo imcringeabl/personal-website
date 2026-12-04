@@ -1,8 +1,7 @@
+{% import "_macros.html" as m %}
 <!DOCTYPE html>
 <html lang="{{ lang.code }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+{% call m.head(prefix) %}
   <title>{{ p.title }}</title>
   <meta name="description" content="{{ p.description }}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -11,10 +10,7 @@
   <link rel="alternate" hreflang="{{ alt.code }}" href="{{ alt.href }}">
   {% endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ x_default }}">
-  <link rel="icon" href="{{ asset('img/favicon.svg', prefix) }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ asset('css/style.css', prefix) }}">
-  <script src="{{ asset('js/main.js', prefix) }}" defer></script>
-</head>
+{% endcall %}
 <body class="page-{{ page.slug }}">
   <a class="skip-link" href="#main">{{ t.ui.skip }}</a>
 
