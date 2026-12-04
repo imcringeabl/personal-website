@@ -12,28 +12,28 @@
 
 ## 2. Workflow (context engineering)
 
-Requirements and design were written **before** any code (commit `ce59211`). Every AI exchange received: the requirement IDs, the repository map, constraints (hosting, CSP, privacy), the exact files to read, and the expected output format — not vague "make me a website" prompts. Each exchange is stored word-for-word in `ai-evidence/` and summarised in `03_AI_Evidence.pdf`.
+Requirements and design were written **before** any code (commit `f67f7e6`). Every AI exchange received: the requirement IDs, the repository map, constraints (hosting, CSP, privacy), the exact files to read, and the expected output format — not vague "make me a website" prompts. Each exchange is stored word-for-word in `ai-evidence/` and summarised in `03_AI_Evidence.pdf`.
 
 | # | Phase | Prompt file | What the AI produced | Commit |
 |---|---|---|---|---|
-| E1 | Planning | `ai-evidence/E1-planning-prompt.md` | Requirements gap review (testability, coverage, privacy, MoSCoW) | `c836ac7` |
-| E2 | Implementation | `ai-evidence/E2-implementation-prompt.md` | **First usable version**: build.py, templates, 3 content files, CSS, JS, .htaccess | `8db34cc` |
-| E3 | Testing | `ai-evidence/E3-testing-prompt.md` | Playwright + axe-core suite (19 test functions / 119 cases) — found 2 defects | test commit |
-| E4 | Debugging | `ai-evidence/E4-debugging-prompt.md` | Root cause + fix for missing skip link; header/requirement mismatch decision | `a82f4ed` |
-| E5 | Refactoring | `ai-evidence/E5-refactoring-prompt.md` | Jinja macros (`head`, `card_section`); byte-identical output proven by diff | `07b80c3` |
-| E6 | Review | `ai-evidence/E6-review-prompt.md` | Agentic code review (see docs/06) | review commits |
+| E1 | Planning | `ai-evidence/E1-planning-prompt.md` | Requirements gap review (testability, coverage, privacy, MoSCoW) | `728199c` |
+| E2 | Implementation | `ai-evidence/E2-implementation-prompt.md` | **First usable version**: build.py, templates, 3 content files, CSS, JS, .htaccess | `bf4d66b` |
+| E3 | Testing | `ai-evidence/E3-testing-prompt.md` | Playwright + axe-core suite (19 test functions / 119 cases) — found 2 defects | `085005c` |
+| E4 | Debugging | `ai-evidence/E4-debugging-prompt.md` | Root cause + fix for missing skip link; header/requirement mismatch decision | `d85f25e` |
+| E5 | Refactoring | `ai-evidence/E5-refactoring-prompt.md` | Jinja macros (`head`, `card_section`); byte-identical output proven by diff | `d31c2f4` |
+| E6 | Review | `ai-evidence/E6-review-prompt.md` | Agentic code review (see docs/06) | `144978c` |
 
 ## 3. Initial prompt and first usable output
 
 - **Exact initial prompt:** `ai-evidence/E2-implementation-prompt.md` (also reproduced in full in `03_AI_Evidence.pdf`).
-- **First usable output:** git commit `8db34cc` ("feat: first AI-generated version (prompt E2)") — kept unchanged in history, so it can be compared with the release (`git diff 8db34cc v1.0`).
+- **First usable output:** git commit `bf4d66b` ("feat: first AI-generated version (prompt E2)") — kept unchanged in history, so it can be compared with the release (`git diff bf4d66b v1.0`).
 
 ## 4. Inspection of generated code (cleanup)
 
 | Check | How | Result / action |
 |---|---|---|
 | Fabricated claims | Read every string of `en/ru/kk.json` against the content inventory (docs/02) | AI guessed roles ("Developer") for projects — verified with the author and kept only true wording; no awards or numbers were invented |
-| Translation quality | Author (native Kazakh speaker) reviewed `kk.json`, Russian reviewed by the author | Fixed Kazakh terms: *гипотезаларды тексеру* (was *болжамдарды тексеру*), *іріктеме* (was *таңдама*), *брандмауэр* (was *желіаралық экран*), *HTTP қауіпсіздік тақырыптары*, CTA sentence; Russian *Продвинутая статистика*, *бутстрэп/ресэмплинг* — commit `b0b35d6` |
+| Translation quality | Author (native Kazakh speaker) reviewed `kk.json`, Russian reviewed by the author | Fixed Kazakh terms: *гипотезаларды тексеру* (was *болжамдарды тексеру*), *іріктеме* (was *таңдама*), *брандмауэр* (was *желіаралық экран*), *HTTP қауіпсіздік тақырыптары*, CTA sentence; Russian *Продвинутая статистика*, *бутстрэп/ресэмплинг* — commit `492590c` |
 | Missing content | Compared with FR-05 | Added academic/professional interests to the Life page (AI had them only on Home) |
 | Privacy | AC-09 test + manual reading | Privacy statement corrected: InfinityFree sets its own `__test` cookie, so "no cookies at all" was not true |
 | Placeholder text / TODOs | `grep -riE "todo|lorem|placeholder|fixme"` | None found |
