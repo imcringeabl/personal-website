@@ -587,7 +587,11 @@ def test_nfr02_nfr08_lang_charset_hreflang_unique_titles(built_site):
         alts = {a["hreflang"]: a["href"] for t, a in doc.tags if t == "link" and a.get("rel") == "alternate"}
         assert set(alts) == set(LANGS) | {"x-default"}, f"{path}: hreflang {sorted(alts)}"
         for code in LANGS:
-            target = (f.parent / alts[code]).resolve()
+            href = alts[code]
+            base = SITE.get("base_url", "").rstrip("/")
+            if base and href.startswith(base + "/"):  # absolute hreflang once base_url is set (review R-10)
+                href = str(PUBLIC) + href[len(base):]
+            target = (f.parent / href).resolve()
             assert target == (PUBLIC / code / Path(path).name).resolve(), f"{path}: hreflang {code} -> {alts[code]}"
     dupes = {t for t in titles.values() if list(titles.values()).count(t) > 1}
     assert not dupes, f"duplicate titles: {dupes}"

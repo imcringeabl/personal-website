@@ -8,7 +8,7 @@
 | Plan | Free/personal account tokens; no subscription bought for this task |
 | Repository | GitHub — `imcringeabl/personal-website` |
 | Languages / tools | HTML5, CSS3, vanilla JavaScript, Python 3 + Jinja2 (build), Playwright + axe-core + pytest (tests), Mermaid (UML) |
-| Hosting | InfinityFree free plan, free `freedev.app` subdomain, File Manager upload |
+| Hosting | InfinityFree free plan, free subdomain `kamaliyev.gt.tc`, File Manager upload |
 
 ## 2. Workflow (context engineering)
 
