@@ -20,7 +20,7 @@
     if (saved && supported.indexOf(saved) !== -1) { return saved; }
     var prefs = navigator.languages && navigator.languages.length
       ? navigator.languages
-      : [navigator.language || navigator.userLanguage || ""];
+      : [navigator.language || ""];
     for (var i = 0; i < prefs.length; i++) {
       var primary = String(prefs[i]).toLowerCase().split("-")[0];
       if (supported.indexOf(primary) !== -1) { return primary; }
@@ -48,7 +48,7 @@
   }
 
   /* ---------- mobile menu */
-  function toggleMenu() {
+  function initMenu() {
     var button = document.querySelector(".menu-toggle");
     var nav = document.getElementById("site-nav");
     if (!button || !nav) { return; }
@@ -115,6 +115,7 @@
     var message = form.elements.message.value.trim();
     var subject = d.subject + " — " + name;
     var body = message + "\n\n" + d.from + ": " + name + " <" + email + ">";
+    body = body.replace(/\r?\n/g, "\r\n"); /* RFC 6068: line breaks in mailto bodies are CRLF */
     return "mailto:" + d.email +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
@@ -176,7 +177,7 @@
   function init() {
     rootRedirect();
     rememberLanguage();
-    toggleMenu();
+    initMenu();
     initForm();
     revealOnScroll();
   }

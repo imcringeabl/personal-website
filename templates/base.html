@@ -26,9 +26,9 @@
           {% for l in site.languages %}
           <li>
             {% if l.code == lang.code %}
-            <a href="{{ page.file }}" lang="{{ l.code }}" hreflang="{{ l.code }}" aria-current="true" data-lang="{{ l.code }}" title="{{ l.name }}">{{ l.label }}</a>
+            <a href="{{ page.file }}" lang="{{ l.code }}" hreflang="{{ l.code }}" aria-current="true" data-lang="{{ l.code }}" title="{{ l.name }}"><span aria-hidden="true">{{ l.label }}</span><span class="visually-hidden">{{ l.name }}</span></a>
             {% else %}
-            <a href="../{{ l.code }}/{{ page.file }}" lang="{{ l.code }}" hreflang="{{ l.code }}" data-lang="{{ l.code }}" title="{{ l.name }}">{{ l.label }}</a>
+            <a href="../{{ l.code }}/{{ page.file }}" lang="{{ l.code }}" hreflang="{{ l.code }}" data-lang="{{ l.code }}" title="{{ l.name }}"><span aria-hidden="true">{{ l.label }}</span><span class="visually-hidden">{{ l.name }}</span></a>
             {% endif %}
           </li>
           {% endfor %}

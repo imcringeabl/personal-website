@@ -5,6 +5,7 @@ Needs: playwright (chromium), axe-core in tests/node_modules (npm install axe-co
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shutil
@@ -25,6 +26,9 @@ from conftest import (ALL_PAGES, AXE_JS, LABELS, LANG_PAGES, LANGS, PAGES, PUBLI
 GITHUB = SITE["contact"]["github"]
 EMAIL = SITE["contact"]["email"]
 NAV_FILES = [p["file"] for p in PAGES]
+# Switcher links show ҚАЗ/РУС/ENG but their accessible name is the full language name (review R-08).
+LANG_NAMES = {l["code"]: l["name"] for l in SITE["languages"]}
+STUDENT_ID_SHA256 = "9c3ae512e4df497f78a07c073712beb8bd9382969c7f40266d9d47f78164bd16"  # sha256(lower-case student ID)
 
 
 # ------------------------------------------------------------------ helpers
@@ -121,14 +125,14 @@ def test_ac02_switch_language_keeps_page(built_site, base_url, new_page):
                 if dst == src:
                     continue
                 page.goto(f"{base_url}/{src}/{p['file']}")
-                page.locator(".lang-switch").get_by_role("link", name=LABELS[dst], exact=True).click()
+                page.locator(".lang-switch").get_by_role("link", name=LANG_NAMES[dst], exact=True).click()
                 page.wait_for_url(f"**/{dst}/{p['file']}")
                 assert page.evaluate("document.documentElement.lang") == dst
                 assert page.title() == TEXT[dst]["pages"][p["slug"]]["title"]
                 assert page.locator('.lang-switch a[aria-current="true"]').get_attribute("data-lang") == dst
     # Literal AC-02 scenario.
     page.goto(f"{base_url}/en/projects.html")
-    page.get_by_role("link", name="ҚАЗ", exact=True).click()
+    page.locator(".lang-switch").get_by_text("ҚАЗ", exact=True).click()  # visible label
     page.wait_for_url("**/kk/projects.html")
     assert page.evaluate("document.documentElement.lang") == "kk"
     assert page.title() == TEXT["kk"]["pages"]["projects"]["title"]
@@ -150,7 +154,7 @@ def test_ac03a_root_redirect_by_browser_language(built_site, base_url, new_page,
 def test_ac03b_root_redirect_uses_saved_choice(built_site, base_url, new_page):
     page = new_page(1280, 800, locale="ru-RU")
     page.goto(f"{base_url}/ru/projects.html")
-    page.locator(".lang-switch").get_by_role("link", name=LABELS["en"], exact=True).click()
+    page.locator(".lang-switch").get_by_role("link", name=LANG_NAMES["en"], exact=True).click()
     page.wait_for_url("**/en/projects.html")
     page.goto(f"{base_url}/")
     page.wait_for_url(re.compile(r"/en/(index\.html)?$"))
@@ -318,7 +322,8 @@ def test_ac07_mailto_is_encoded(built_site, base_url, new_page, lang):
     values = dict(p.split("=", 1) for p in parts)
     js_encode = lambda s: urllib.parse.quote(s, safe="-_.!~*'()")  # noqa: E731  (encodeURIComponent)
     assert values["subject"] == js_encode(f"{form['subject']} — {name}")
-    assert values["body"] == js_encode(f"{message}\n\n{form['from']}: {name} <{email}>")
+    expected_body = f"{message}\n\n{form['from']}: {name} <{email}>".replace("\n", "\r\n")  # RFC 6068 (review R-13)
+    assert values["body"] == js_encode(expected_body)
     for raw in ("&", "#", "?", " ", "\n", "Қ"):
         assert raw not in values["subject"] + values["body"]
     assert page.locator("#form-status").inner_text().strip() == form["status"]
@@ -383,7 +388,9 @@ def test_ac09_privacy_scan_of_built_site(built_site):
         rel = f.relative_to(PUBLIC)
         for m in PHONE_RE.finditer(text + " " + attr_values):
             problems.append(f"{rel}: phone-like text {m.group(0)!r}")
-        if "[STUDENT-ID REDACTED]".lower() in raw.lower():
+        # R-01: the student ID itself must not be in the public repo, so only its SHA-256 is stored.
+        if any(hashlib.sha256(tok.encode()).hexdigest() == STUDENT_ID_SHA256
+               for tok in re.findall(r"[0-9a-z]+", raw.lower())):
             problems.append(f"{rel}: student ID")
         if "gmail.com" in raw.lower():
             problems.append(f"{rel}: personal Gmail")

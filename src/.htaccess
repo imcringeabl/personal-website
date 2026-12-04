@@ -30,7 +30,8 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Strict-Transport-Security "max-age=15552000"
+  # HSTS starts short (5 min) until HTTPS is verified on the live host; raise to 15552000 after (review R-05)
+  Header always set Strict-Transport-Security "max-age=300"
   Header unset X-Powered-By
 </IfModule>
 

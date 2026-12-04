@@ -1,5 +1,5 @@
 {% import "_macros.html" as m %}
-{% set en = langs[site.default_lang] %}
+{% set dflt = langs[site.default_lang] %}
 <!DOCTYPE html>
 <html lang="{{ site.default_lang }}">
 {% call m.head(prefix) %}
@@ -11,7 +11,7 @@
   <a class="skip-link" href="#main">{% for l in site.languages %}<span lang="{{ l.code }}">{{ langs[l.code].ui.skip }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</a>
 
   <main id="main" class="chooser" tabindex="-1">
-    <h1><span class="code-404">404</span> <span class="visually-hidden">{{ en.notfound.title }}</span></h1>
+    <h1><span class="code-404">404</span> <span class="visually-hidden">{{ dflt.notfound.title }}</span></h1>
     <div class="notfound-list">
       {% for l in site.languages %}
       {% set c = langs[l.code] %}

@@ -28,9 +28,9 @@ ai-evidence/    exact prompts and full responses of the AI exchanges (E1–E6)
 
 ## Build, run, test
 ```bash
-pip install -r requirements.txt          # jinja2, playwright, pytest
+pip install -r requirements.txt          # jinja2, pillow, playwright, pytest
 python -m playwright install chromium
-cd tests && npm install axe-core && cd ..  # accessibility engine (test-only)
+npm ci --prefix tests                    # axe-core (test-only), pinned in tests/package.json
 
 python3 build.py                         # -> public/
 python3 -m http.server -d public 8000    # http://localhost:8000

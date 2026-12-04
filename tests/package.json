@@ -1,0 +1,8 @@
+{
+  "name": "personal-website-tests",
+  "private": true,
+  "description": "Test-only dependency: axe-core accessibility engine (MPL-2.0), injected into the Playwright browser.",
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

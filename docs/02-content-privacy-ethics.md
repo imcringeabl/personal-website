@@ -12,7 +12,7 @@ All texts exist in `content/en.json`, `content/ru.json`, `content/kk.json` with 
 | CI-04 | Previous school: School-gymnasium No. 200, Almaty | Education | ✔ | ✔ | ✔ | Author | Fact (no graduation grades) |
 | CI-05 | Completed subjects: Statistics, OOP, Databases + descriptions | Learning | ✔ | ✔ | ✔ | Author (course descriptions in own words) | Own text |
 | CI-06 | Courses in progress: Software Engineering, Advanced Statistics, Cisco NetAcad Cybersecurity | Learning | ✔ | ✔ | ✔ | Author | Own text; "Cisco" and "NetAcad" are trademarks of Cisco, used only as names |
-| CI-07 | Projects: Student Marketplace, FlashLearn, EduFlow, Daytracker, MDQ 2026 solution | Projects | ✔ | ✔ | ✔ | Author's own projects; Student Marketplace is a team project — only the author's own role is described | Teammates are not named (no permission asked) |
+| CI-07 | Projects: Student Marketplace (author's team role: *architecture & security*), FlashLearn, EduFlow, Daytracker (incl. real-time chat via Server-Sent Events), MDQ 2026 solution (incl. the observed ROC-AUC = 1.0 treated as a data-leakage warning) | Projects | ✔ | ✔ | ✔ | Author's own projects; facts confirmed by the author during review R-06; Student Marketplace is a team project — only the author's own role is described | Teammates are not named (no permission asked) |
 | CI-08 | Hobbies: coffee making, PC games, sport | Life | ✔ | ✔ | ✔ | Author | Own text |
 | CI-09 | Achievements / activities: Mastercard Data Quest 2026 participation, Cisco NetAcad course, PortSwigger Web Security Academy practice | Life | ✔ | ✔ | ✔ | Author | Participation only — no prize is claimed |
 | CI-10 | Plans | Plans | ✔ | ✔ | ✔ | Author | Own text |

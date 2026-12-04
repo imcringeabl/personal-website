@@ -20,7 +20,8 @@ Out of scope: authentication, databases, server-side mail, trackers, CDNs, CSS f
 
 ## Commands
 ```bash
-pip install -r requirements.txt     # jinja2, playwright, pytest
+pip install -r requirements.txt     # jinja2, pillow, playwright, pytest
+npm ci --prefix tests               # axe-core for accessibility tests
 python -m playwright install chromium
 python3 build.py                    # -> public/
 python3 -m http.server -d public 8000
@@ -42,4 +43,4 @@ pytest -q tests                     # builds, serves and tests the site
 
 ## Acceptance criteria
 A change is done when `python3 build.py` succeeds and `pytest -q tests` passes all tests that cover
-AC-01…AC-11 in `docs/01-requirements.md` (see traceability in `docs/05-testing.md`).
+AC-01…AC-15 in `docs/01-requirements.md` (see traceability in `docs/05-testing.md`).
