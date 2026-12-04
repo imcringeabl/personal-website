@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "name": "Abylaikhan Kamaliyev",
+    "initials": "AK"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "nav_label": "Main navigation",
+    "lang_label": "Language",
+    "footer_email": "E-mail",
+    "footer_github": "GitHub",
+    "footer_privacy": "Privacy",
+    "footer_rights": "All rights reserved.",
+    "status_completed": "Completed",
+    "status_progress": "In progress"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "learning": "Learning",
+    "projects": "Projects",
+    "life": "Life",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "pages": {
+    "home": {
+      "title": "Abylaikhan Kamaliyev — Information Systems student at KBTU",
+      "description": "Personal website of Abylaikhan Kamaliyev, a 3rd-year Information Systems student at KBTU in Almaty, interested in data analytics, machine learning and web security.",
+      "kicker": "Information Systems student · KBTU",
+      "intro": [
+        "I am a 3rd-year Information Systems student at Kazakh-British Technical University in Almaty.",
+        "I am interested in data analytics, machine learning and web security. My main tools are Python, SQL, Power BI, Excel, C++ and Java."
+      ],
+      "cta_projects": "See projects",
+      "cta_contact": "Contact me",
+      "facts_label": "Quick facts",
+      "facts": ["KBTU", "Information Systems", "Almaty"],
+      "photo_alt": "Portrait of Abylaikhan Kamaliyev against a blurred city at night",
+      "interests_heading": "Interests",
+      "interests": ["Data analytics", "Machine learning", "Web security"],
+      "tools_heading": "Tools",
+      "tools": ["Python", "SQL", "Power BI", "Excel", "C++", "Java"],
+      "cards_heading": "On this site",
+      "cards": {
+        "education": {"title": "Education", "text": "KBTU, the Information Systems major and my previous school."},
+        "projects": {"title": "Projects", "text": "Study, team and competition projects: web apps and a data/ML solution."},
+        "plans": {"title": "Plans", "text": "Where I want to grow next: data analytics and machine learning."}
+      }
+    },
+    "education": {
+      "title": "Education — Abylaikhan Kamaliyev",
+      "description": "Education of Abylaikhan Kamaliyev: Information Systems at Kazakh-British Technical University (KBTU), Almaty, and School-gymnasium No. 200.",
+      "h1": "Education",
+      "intro": "Where I study now and where I studied before.",
+      "uni_heading": "University",
+      "uni_name": "Kazakh-British Technical University (KBTU)",
+      "uni_rows": [
+        {"label": "Major", "value": "Information Systems"},
+        {"label": "Year of study", "value": "3rd year"},
+        {"label": "Studying since", "value": "2024"},
+        {"label": "City", "value": "Almaty"}
+      ],
+      "school_heading": "School",
+      "school_name": "School-gymnasium No. 200",
+      "school_city": "Almaty"
+    },
+    "learning": {
+      "title": "Learning — Abylaikhan Kamaliyev",
+      "description": "Completed subjects (Statistics, Object-Oriented Programming, Databases) and courses in progress of Abylaikhan Kamaliyev, KBTU.",
+      "h1": "Learning",
+      "intro": "Subjects I have completed at KBTU and courses I am taking now.",
+      "completed_heading": "Completed subjects",
+      "completed": [
+        {"name": "Statistics", "text": "Descriptive statistics, probability and common distributions, sampling, estimation and hypothesis testing — the basis for working with data."},
+        {"name": "Object-Oriented Programming", "text": "Classes and objects, encapsulation, inheritance, polymorphism and interfaces, and how to structure a program from cooperating objects."},
+        {"name": "Databases", "text": "The relational model, ER modelling and normalisation, writing SQL queries, and the basics of transactions and integrity constraints."}
+      ],
+      "progress_heading": "In progress",
+      "progress": [
+        {"name": "Software Engineering", "text": "Requirements, software design and UML, testing and agile processes."},
+        {"name": "Advanced Statistics", "text": "Statistical inference at a more formal level: estimators, confidence intervals, hypothesis tests and resampling methods."},
+        {"name": "Cisco NetAcad Cybersecurity Essentials", "text": "An online course on threats, network defence, access control, firewalls and cryptography."}
+      ]
+    },
+    "projects": {
+      "title": "Projects — Abylaikhan Kamaliyev",
+      "description": "Projects of Abylaikhan Kamaliyev: Student Marketplace, FlashLearn, EduFlow, Daytracker and a Mastercard Data Quest 2026 solution — stack and role.",
+      "h1": "Projects",
+      "intro": "Study, team and competition projects. Code is linked only through my GitHub profile.",
+      "stack_label": "Stack",
+      "role_label": "My role",
+      "items": [
+        {
+          "name": "Student Marketplace",
+          "context": "KBTU team project",
+          "text": "A web app where KBTU students can buy and sell things to each other.",
+          "stack": ["Python", "Flask", "SQLite"],
+          "role": "Architecture and security",
+          "points": [
+            "Registration only with a KBTU e-mail address",
+            "Password policy and login lockout after repeated failed attempts",
+            "Session and cookie protection, CSRF protection and security headers",
+            "Admin access rules and rate limiting",
+            "Limits and filtering for user messages"
+          ]
+        },
+        {
+          "name": "FlashLearn",
+          "context": "Study project",
+          "text": "A flashcard app for learning: users register and create, edit and delete their own cards.",
+          "stack": ["Django REST Framework", "Angular 17"],
+          "role": "Developer",
+          "points": [
+            "User registration",
+            "Creating, reading, updating and deleting cards (CRUD)"
+          ]
+        },
+        {
+          "name": "EduFlow",
+          "context": "Lab assignment",
+          "text": "The front end of an online course platform.",
+          "stack": ["Angular 17"],
+          "role": "Front-end developer",
+          "points": []
+        },
+        {
+          "name": "Daytracker",
+          "context": "Web app",
+          "text": "A social productivity app that brings planning tools and communication together.",
+          "stack": ["Next.js 14", "Prisma", "PostgreSQL"],
+          "role": "Developer",
+          "points": [
+            "Pomodoro timer",
+            "Habits and tasks",
+            "Calendar and notes",
+            "Real-time chat with Server-Sent Events"
+          ]
+        },
+        {
+          "name": "Mastercard Data Quest 2026 solution",
+          "context": "Competition",
+          "text": "The task was to find “hidden entrepreneurs” among cardholders using transaction data.",
+          "stack": ["Python", "HistGradientBoostingClassifier", "Power BI"],
+          "role": "ML pipeline and Power BI report",
+          "points": [
+            "A machine learning pipeline in Python based on HistGradientBoostingClassifier",
+            "A Power BI report with the results",
+            "A ROC-AUC of 1.0 was treated as a warning sign of data leakage, not as a success"
+          ]
+        }
+      ],
+      "github_text": "More of my code is on GitHub:"
+    },
+    "life": {
+      "title": "Life — Abylaikhan Kamaliyev",
+      "description": "Hobbies, activities and achievements of Abylaikhan Kamaliyev: coffee, PC games, home workouts, Mastercard Data Quest 2026, Cisco NetAcad and web-security practice.",
+      "h1": "Life",
+      "intro": "Outside of lectures: what I do in my free time and what I take part in.",
+      "hobbies_heading": "Hobbies",
+      "hobbies": [
+        {"name": "Coffee", "text": "I like making coffee at home."},
+        {"name": "PC games", "text": "I play PC games in my free time."},
+        {"name": "Sport", "text": "I do workouts at home."}
+      ],
+      "activities_heading": "Achievements and activities",
+      "activities": [
+        {"name": "Mastercard Data Quest 2026", "text": "Took part in the competition with a machine learning solution."},
+        {"name": "Cisco NetAcad Cybersecurity Essentials", "text": "Currently taking this cybersecurity course."},
+        {"name": "PortSwigger Web Security Academy", "text": "Practising hands-on web-security labs."},
+        {"name": "Student Marketplace", "text": "Responsible for security in a KBTU team project."}
+      ]
+    },
+    "plans": {
+      "title": "Plans — Abylaikhan Kamaliyev",
+      "description": "Study and career plans of Abylaikhan Kamaliyev: data analytics, machine learning, a data/ML portfolio project and an internship in data.",
+      "h1": "Plans",
+      "intro": "What I want to work towards in the coming years.",
+      "items": [
+        {"name": "Data analyst / ML engineer", "text": "Grow as a data analyst and machine learning engineer."},
+        {"name": "Portfolio project", "text": "Build a data/ML portfolio project — from raw data to a working model and a report."},
+        {"name": "Statistics and cybersecurity", "text": "Keep learning statistics and cybersecurity."},
+        {"name": "Internship or job", "text": "Get an internship or a job in data."}
+      ],
+      "cta_text": "If you have an internship in data, I would be glad to hear from you.",
+      "cta_link": "Get in touch"
+    },
+    "contact": {
+      "title": "Contact — Abylaikhan Kamaliyev",
+      "description": "Contact Abylaikhan Kamaliyev: university e-mail, GitHub profile and a contact form. Privacy statement.",
+      "h1": "Contact",
+      "intro": "The best way to reach me is my university e-mail.",
+      "direct_heading": "Direct contacts",
+      "email_label": "University e-mail",
+      "github_label": "GitHub",
+      "form_heading": "Write a message",
+      "form_hint": "The form opens your own e-mail program with the message filled in. Nothing is sent to or stored on this site.",
+      "form": {
+        "name": "Your name",
+        "email": "Your e-mail",
+        "message": "Message",
+        "send": "Send",
+        "subject": "Message from the website",
+        "from": "From",
+        "status": "Opening your e-mail program…",
+        "errors": {
+          "name_required": "Please enter your name.",
+          "email_required": "Please enter your e-mail.",
+          "email_invalid": "Please enter a valid e-mail address, for example name@example.com.",
+          "message_required": "Please write a message."
+        }
+      },
+      "fallback_text": "If nothing opens, write directly to",
+      "privacy_heading": "Privacy",
+      "privacy": [
+        "This site uses no cookies and no trackers.",
+        "Only your language choice is saved, in your own browser (localStorage). It is never sent to a server.",
+        "The contact form sends nothing to a server: it only opens your e-mail program, and you decide whether to send the message."
+      ]
+    }
+  },
+  "root": {
+    "title": "Abylaikhan Kamaliyev — choose a language",
+    "description": "Personal website of Abylaikhan Kamaliyev, Information Systems student at KBTU, Almaty. Available in Kazakh, Russian and English.",
+    "choose": "Choose a language"
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has been moved.",
+    "back": "Go to the home page"
+  }
+}

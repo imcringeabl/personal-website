@@ -1,0 +1,24 @@
+{
+  "base_url": "",
+  "default_lang": "en",
+  "year": 2026,
+  "languages": [
+    {"code": "kk", "label": "ҚАЗ", "name": "Қазақша"},
+    {"code": "ru", "label": "РУС", "name": "Русский"},
+    {"code": "en", "label": "ENG", "name": "English"}
+  ],
+  "pages": [
+    {"slug": "home",      "file": "index.html",     "template": "home.html",      "nav": "home"},
+    {"slug": "education", "file": "education.html", "template": "education.html", "nav": "education"},
+    {"slug": "learning",  "file": "learning.html",  "template": "learning.html",  "nav": "learning"},
+    {"slug": "projects",  "file": "projects.html",  "template": "projects.html",  "nav": "projects"},
+    {"slug": "life",      "file": "life.html",      "template": "life.html",      "nav": "life"},
+    {"slug": "plans",     "file": "plans.html",     "template": "plans.html",     "nav": "plans"},
+    {"slug": "contact",   "file": "contact.html",   "template": "contact.html",   "nav": "contact"}
+  ],
+  "contact": {
+    "email": "a_kamaliyev@kbtu.kz",
+    "github": "https://github.com/imcringeabl",
+    "github_user": "imcringeabl"
+  }
+}

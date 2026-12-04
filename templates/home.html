@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" aria-labelledby="page-title">
+  <div class="hero-text">
+    <p class="kicker">{{ p.kicker }}</p>
+    <h1 id="page-title">{{ t.meta.name }}</h1>
+    {% for para in p.intro %}
+    <p class="lead">{{ para }}</p>
+    {% endfor %}
+    <p class="actions">
+      <a class="button" href="projects.html">{{ p.cta_projects }}</a>
+      <a class="button button-secondary" href="contact.html">{{ p.cta_contact }}</a>
+    </p>
+    <p class="facts"><span class="visually-hidden">{{ p.facts_label }}: </span>{{ p.facts | join(" · ") }}</p>
+  </div>
+  <figure class="hero-photo">
+    <img src="{{ asset('img/photo.webp', prefix) }}" width="480" height="480" alt="{{ p.photo_alt }}">
+  </figure>
+</section>
+
+<section class="section skills reveal" aria-label="{{ p.interests_heading }}, {{ p.tools_heading }}">
+  <div class="skills-group">
+    <h2>{{ p.interests_heading }}</h2>
+    <ul class="tags">
+      {% for item in p.interests %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="skills-group">
+    <h2>{{ p.tools_heading }}</h2>
+    <ul class="tags">
+      {% for item in p.tools %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section reveal" aria-labelledby="cards-title">
+  <h2 id="cards-title">{{ p.cards_heading }}</h2>
+  <ul class="cards">
+    {% for key, file in [("education", "education.html"), ("projects", "projects.html"), ("plans", "plans.html")] %}
+    <li class="card card-link">
+      <h3><a href="{{ file }}">{{ p.cards[key].title }} <span aria-hidden="true">→</span></a></h3>
+      <p>{{ p.cards[key].text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="{{ lang.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.title }}</title>
+  <meta name="description" content="{{ p.description }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  {% for alt in alternates %}
+  <link rel="alternate" hreflang="{{ alt.code }}" href="{{ alt.href }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ x_default }}">
+  <link rel="icon" href="{{ asset('img/favicon.svg', prefix) }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('css/style.css', prefix) }}">
+  <script src="{{ asset('js/main.js', prefix) }}" defer></script>
+</head>
+<body class="page-{{ page.slug }}">
+  <a class="skip-link" href="#main">{{ t.ui.skip }}</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">{{ t.meta.initials }}</span>
+        <span class="brand-name">{{ t.meta.name }}</span>
+      </a>
+
+      <nav class="lang-switch" aria-label="{{ t.ui.lang_label }}">
+        <ul>
+          {% for l in site.languages %}
+          <li>
+            {% if l.code == lang.code %}
+            <a href="{{ page.file }}" lang="{{ l.code }}" hreflang="{{ l.code }}" aria-current="true" data-lang="{{ l.code }}" title="{{ l.name }}">{{ l.label }}</a>
+            {% else %}
+            <a href="../{{ l.code }}/{{ page.file }}" lang="{{ l.code }}" hreflang="{{ l.code }}" data-lang="{{ l.code }}" title="{{ l.name }}">{{ l.label }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="menu-label">{{ t.ui.menu }}</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="{{ t.ui.nav_label }}">
+        <ul>
+          {% for item in site.pages %}
+          <li><a href="{{ item.file }}"{% if item.slug == page.slug %} aria-current="page"{% endif %}>{{ t.nav[item.nav] }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <ul class="footer-links">
+        <li><span class="footer-label">{{ t.ui.footer_email }}:</span> <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+        <li><span class="footer-label">{{ t.ui.footer_github }}:</span> <a href="{{ site.contact.github }}" rel="noopener noreferrer">{{ site.contact.github_user }}</a></li>
+        <li><a href="contact.html#privacy">{{ t.ui.footer_privacy }}</a></li>
+      </ul>
+      <p class="copyright">© {{ site.year }} {{ t.meta.name }}. {{ t.ui.footer_rights }}</p>
+    </div>
+  </footer>
+</body>
+</html>

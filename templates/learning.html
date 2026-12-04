@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>{{ p.h1 }}</h1>
+  <p class="lead">{{ p.intro }}</p>
+</header>
+
+<section class="section reveal" aria-labelledby="completed-title">
+  <h2 id="completed-title">{{ p.completed_heading }}</h2>
+  <ul class="stack-list">
+    {% for item in p.completed %}
+    <li class="card">
+      <h3>{{ item.name }} <span class="badge badge-done">{{ t.ui.status_completed }}</span></h3>
+      <p>{{ item.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section reveal" aria-labelledby="progress-title">
+  <h2 id="progress-title">{{ p.progress_heading }}</h2>
+  <ul class="stack-list">
+    {% for item in p.progress %}
+    <li class="card">
+      <h3>{{ item.name }} <span class="badge">{{ t.ui.status_progress }}</span></h3>
+      <p>{{ item.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

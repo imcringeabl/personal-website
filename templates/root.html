@@ -1,0 +1,33 @@
+{% set en = langs[site.default_lang] %}
+<!DOCTYPE html>
+<html lang="{{ site.default_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ en.root.title }}</title>
+  <meta name="description" content="{{ en.root.description }}">
+  <meta name="color-scheme" content="light dark">
+  {% for l in site.languages %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ (site.base_url.rstrip('/') ~ '/') if site.base_url else '' }}{{ l.code }}/index.html">
+  {% endfor %}
+  <link rel="icon" href="{{ asset('img/favicon.svg', prefix) }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('css/style.css', prefix) }}">
+  <script src="{{ asset('js/main.js', prefix) }}" defer></script>
+</head>
+<body class="page-root" data-root-redirect="true" data-langs="{% for l in site.languages %}{{ l.code }}{% if not loop.last %},{% endif %}{% endfor %}" data-default-lang="{{ site.default_lang }}">
+  <main id="main" class="chooser">
+    <h1>{{ en.meta.name }}</h1>
+    <ul class="chooser-list">
+      {% for l in site.languages %}
+      {% set c = langs[l.code] %}
+      <li lang="{{ l.code }}">
+        <a class="chooser-link" href="{{ l.code }}/index.html" hreflang="{{ l.code }}" data-lang="{{ l.code }}">
+          <span class="chooser-name">{{ l.name }}</span>
+          <span class="chooser-hint">{{ c.meta.name }} · {{ c.root.choose }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>

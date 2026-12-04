@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+{% set f = p.form %}
+<header class="page-header">
+  <h1>{{ p.h1 }}</h1>
+  <p class="lead">{{ p.intro }}</p>
+</header>
+
+<div class="contact-grid">
+  <section class="section" aria-labelledby="direct-title">
+    <h2 id="direct-title">{{ p.direct_heading }}</h2>
+    <dl class="facts-list">
+      <div>
+        <dt>{{ p.email_label }}</dt>
+        <dd><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></dd>
+      </div>
+      <div>
+        <dt>{{ p.github_label }}</dt>
+        <dd><a href="{{ site.contact.github }}" rel="noopener noreferrer">github.com/{{ site.contact.github_user }}</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="form-title">
+    <h2 id="form-title">{{ p.form_heading }}</h2>
+    <p class="muted" id="form-hint">{{ p.form_hint }}</p>
+    <form class="contact-form" id="contact-form"
+          action="mailto:{{ site.contact.email }}" method="post" enctype="text/plain" novalidate
+          aria-describedby="form-hint"
+          data-email="{{ site.contact.email }}"
+          data-subject="{{ f.subject }}"
+          data-from="{{ f.from }}"
+          data-status="{{ f.status }}"
+          data-err-name-required="{{ f.errors.name_required }}"
+          data-err-email-required="{{ f.errors.email_required }}"
+          data-err-email-invalid="{{ f.errors.email_invalid }}"
+          data-err-message-required="{{ f.errors.message_required }}">
+      <div class="field">
+        <label for="cf-name">{{ f.name }}</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-error">
+        <p class="field-error" id="cf-name-error"></p>
+      </div>
+      <div class="field">
+        <label for="cf-email">{{ f.email }}</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="cf-email-error">
+        <p class="field-error" id="cf-email-error"></p>
+      </div>
+      <div class="field">
+        <label for="cf-message">{{ f.message }}</label>
+        <textarea id="cf-message" name="message" rows="6" maxlength="1500" required aria-describedby="cf-message-error"></textarea>
+        <p class="field-error" id="cf-message-error"></p>
+      </div>
+      <button class="button" type="submit">{{ f.send }}</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="fallback">{{ p.fallback_text }} <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+  </section>
+</div>
+
+<section class="section privacy" id="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">{{ p.privacy_heading }}</h2>
+  {% for para in p.privacy %}
+  <p>{{ para }}</p>
+  {% endfor %}
+</section>
+{% endblock %}

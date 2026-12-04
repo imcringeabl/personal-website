@@ -1,0 +1,29 @@
+{% set en = langs[site.default_lang] %}
+<!DOCTYPE html>
+<html lang="{{ site.default_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — {% for l in site.languages %}{{ langs[l.code].notfound.title }}{% if not loop.last %} · {% endif %}{% endfor %}</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="{{ asset('img/favicon.svg', prefix) }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('css/style.css', prefix) }}">
+  <script src="{{ asset('js/main.js', prefix) }}" defer></script>
+</head>
+<body class="page-404">
+  <main id="main" class="chooser">
+    <h1><span class="code-404">404</span> <span class="visually-hidden">{{ en.notfound.title }}</span></h1>
+    <div class="notfound-list">
+      {% for l in site.languages %}
+      {% set c = langs[l.code] %}
+      <section class="card" lang="{{ l.code }}" aria-labelledby="nf-{{ l.code }}">
+        <h2 id="nf-{{ l.code }}">{{ c.notfound.title }}</h2>
+        <p>{{ c.notfound.text }}</p>
+        <p><a href="{{ prefix }}{{ l.code }}/index.html" hreflang="{{ l.code }}" data-lang="{{ l.code }}">{{ c.notfound.back }} <span aria-hidden="true">→</span></a></p>
+      </section>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>
