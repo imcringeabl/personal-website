@@ -401,6 +401,9 @@ def test_ac10_404_page(built_site, base_url, new_page):
     hrefs = [a.get("href") for t, a in doc.tags if t == "a"]
     assert sorted(h for h in hrefs if h.endswith("index.html")) == sorted(f"/{c}/index.html" for c in LANGS)
     for h in hrefs:
+        if h.startswith("#"):  # same-page anchor (skip link), checked below
+            assert any(a.get("id") == h[1:] for t, a in doc.tags), f"404 anchor {h} has no target"
+            continue
         assert (PUBLIC / h.lstrip("/")).is_file(), f"404 link {h} points nowhere"
     text = " ".join(doc.text)
     for c in LANGS:
@@ -427,8 +430,8 @@ def test_ac10_404_page(built_site, base_url, new_page):
 
 # ------------------------------------------------------------------ AC-11 / NFR-05 (deployed site only)
 EXPECTED_CSP = {
-    "default-src": "'self'", "script-src": "'self'", "style-src": "'self'", "img-src": "'self' data:",
-    "object-src": "'none'", "base-uri": "'self'", "form-action": "'self' mailto:", "frame-ancestors": "'self'",
+    "default-src": "'self'", "script-src": "'self'", "style-src": "'self'", "img-src": "'self'",
+    "object-src": "'none'", "base-uri": "'self'", "form-action": "'self' mailto:", "frame-ancestors": "'none'",
 }
 
 
@@ -459,7 +462,7 @@ def test_ac11_https_redirect_and_security_headers():
         assert got.get(directive) == value, f"CSP {directive}: got {got.get(directive)!r}, expected {value!r}"
     assert h.get("X-Content-Type-Options", "").lower() == "nosniff"
     assert h.get("Referrer-Policy", "").lower() == "strict-origin-when-cross-origin"
-    assert h.get("X-Frame-Options", "").upper() == "SAMEORIGIN"
+    assert h.get("X-Frame-Options", "").upper() == "DENY"
     pp = h.get("Permissions-Policy", "").replace(" ", "")
     for feature in ("camera=()", "microphone=()", "geolocation=()"):
         assert feature in pp, f"Permissions-Policy lacks {feature}"

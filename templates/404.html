@@ -12,7 +12,9 @@
   <script src="{{ asset('js/main.js', prefix) }}" defer></script>
 </head>
 <body class="page-404">
-  <main id="main" class="chooser">
+  <a class="skip-link" href="#main">{% for l in site.languages %}<span lang="{{ l.code }}">{{ langs[l.code].ui.skip }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</a>
+
+  <main id="main" class="chooser" tabindex="-1">
     <h1><span class="code-404">404</span> <span class="visually-hidden">{{ en.notfound.title }}</span></h1>
     <div class="notfound-list">
       {% for l in site.languages %}
