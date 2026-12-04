@@ -58,7 +58,8 @@ See `docs/07-launch-reflection.md` §3 for the results on the live URL (HTTPS re
 | D-07 | Agentic review R-08 | Switcher links were announced as "ҚАЗ/РУС/ENG" abbreviations | Visible label `aria-hidden`, full language name for screen readers | same |
 | D-08 | Agentic review R-13 | Line breaks in mailto body were LF only | CRLF per RFC 6068; AC-07 expectation updated | same |
 | D-09 | Author review of AI content | Kazakh terms (болжам/гипотеза, таңдама/іріктеме), "no cookies" claim not true on InfinityFree | Text corrected in kk/ru/en | `fix(content): author review` |
-| D-10 | Manual user test | see `docs/07-launch-reflection.md` §4 | | |
+| D-10 | Deployed-site check | `/` showed the host's old welcome page from the browser cache of a pre-launch visit | Server already correct (`Cache-Control: no-cache` on HTML); documented as hosting limitation | — |
+| D-11… | Manual user test | see `docs/07-launch-reflection.md` §4 | | |
 
 ## 5. Security and dependability review
 

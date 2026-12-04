@@ -3,7 +3,7 @@
 Personal website of a 3rd-year **Information Systems** student at **KBTU** (Almaty) in **Kazakh, Russian and English**.
 Built for *Software Engineering — TSIS #01 "Vibe-Coded Personal Website"* through a documented AI-assisted (vibe-coding) workflow.
 
-- **Live site:** see `04_Demo.txt` / release notes (InfinityFree free subdomain, HTTPS)
+- **Live site:** https://kamaliyev.gt.tc (InfinityFree free subdomain, HTTPS)
 - **AI coding assistant:** Claude (claude.ai, model Claude Opus 5.5) — every prompt and response is in [`ai-evidence/`](ai-evidence/)
 - **Agent instructions:** [`AGENTS.md`](AGENTS.md)
 
@@ -41,7 +41,7 @@ SITE_URL=https://<subdomain> python3 -m pytest -q tests -k ac11   # checks on th
 ## Deploy (InfinityFree)
 1. `python3 build.py`
 2. InfinityFree → Hosting account → **File Manager** → open `htdocs/`, delete the default `index2.html`.
-3. Upload the **contents** of `public/` (including the hidden `.htaccess`) into `htdocs/` — or upload `release.zip` and use *Upload & Unzip*.
+3. Upload the **contents** of `public/` (including the hidden `.htaccess`) into `htdocs/` — or upload `release.zip` and use *Upload & Unzip*. The `deploy` branch holds exactly the files that are live.
 4. InfinityFree → **SSL Certificates** → issue a free certificate for the subdomain; then open the `https://` address.
 
 ## Documentation
