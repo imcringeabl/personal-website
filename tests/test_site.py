@@ -459,41 +459,46 @@ def test_ac10_404_page(built_site, base_url, new_page):
 # ------------------------------------------------------------------ AC-11 / NFR-05 (deployed site only)
 EXPECTED_CSP = {
     "default-src": "'self'", "script-src": "'self'", "style-src": "'self'", "img-src": "'self'",
+    "font-src": "'self'", "connect-src": "'self'",
     "object-src": "'none'", "base-uri": "'self'", "form-action": "'self' mailto:", "frame-ancestors": "'none'",
 }
 
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
-
-
-@pytest.mark.skipif(not os.environ.get("SITE_URL"), reason="set SITE_URL=https://<deployed site>/ to run AC-11")
-def test_ac11_https_redirect_and_security_headers():
-    site = os.environ["SITE_URL"].rstrip("/") + "/"
-    parsed = urllib.parse.urlparse(site)
-    http_url = urllib.parse.urlunparse(("http",) + parsed[1:])
-    https_url = urllib.parse.urlunparse(("https",) + parsed[1:])
-    headers = {"User-Agent": "Mozilla/5.0 (site-tests)"}
-
-    opener = urllib.request.build_opener(_NoRedirect)
-    with pytest.raises(urllib.error.HTTPError) as exc:
-        opener.open(urllib.request.Request(http_url, headers=headers), timeout=20)
-    assert exc.value.code == 301, f"http:// answered {exc.value.code}, expected 301"
-    assert exc.value.headers.get("Location", "").startswith("https://")
-
-    with urllib.request.urlopen(urllib.request.Request(https_url, headers=headers), timeout=20) as resp:
-        h = resp.headers
-    csp = h.get("Content-Security-Policy", "")
+def _check_security_headers(h: dict) -> None:
+    h = {k.lower(): v for k, v in h.items()}
+    csp = h.get("content-security-policy", "")
     got = {d.split()[0]: " ".join(d.split()[1:]) for d in csp.split(";") if d.strip()}
     for directive, value in EXPECTED_CSP.items():
         assert got.get(directive) == value, f"CSP {directive}: got {got.get(directive)!r}, expected {value!r}"
-    assert h.get("X-Content-Type-Options", "").lower() == "nosniff"
-    assert h.get("Referrer-Policy", "").lower() == "strict-origin-when-cross-origin"
-    assert h.get("X-Frame-Options", "").upper() == "DENY"
-    pp = h.get("Permissions-Policy", "").replace(" ", "")
+    assert h.get("x-content-type-options", "").lower() == "nosniff"
+    assert h.get("referrer-policy", "").lower() == "strict-origin-when-cross-origin"
+    assert h.get("x-frame-options", "").upper() == "DENY"
+    assert "max-age=" in h.get("strict-transport-security", ""), "HSTS header missing"
+    pp = h.get("permissions-policy", "").replace(" ", "")
     for feature in ("camera=()", "microphone=()", "geolocation=()"):
         assert feature in pp, f"Permissions-Policy lacks {feature}"
+
+
+@pytest.mark.skipif(not os.environ.get("SITE_URL"), reason="set SITE_URL=https://<deployed site>/ to run AC-11")
+def test_ac11_https_redirect_and_security_headers(new_page):
+    """Runs against the deployed InfinityFree site. A plain HTTP client only gets the host's JavaScript
+    "__test" cookie challenge, so a real browser passes the challenge first (review R-04, corrected),
+    then the same cookies are reused for a non-following request to check the 301."""
+    site = os.environ["SITE_URL"].rstrip("/") + "/"
+    parsed = urllib.parse.urlparse(site)
+    http_url = urllib.parse.urlunparse(("http",) + parsed[1:])
+    https_url = urllib.parse.urlunparse(("https",) + parsed[1:]) + "en/index.html"
+
+    page = new_page(1280, 800)
+    page.goto(https_url, wait_until="networkidle", timeout=60000)   # solves the challenge, sets __test
+    resp = page.reload(wait_until="networkidle")
+    assert resp is not None and resp.url.startswith("https://")
+    _check_security_headers(resp.headers)
+    assert page.locator("html").get_attribute("lang") == "en"
+
+    r = page.context.request.get(http_url, max_redirects=0, timeout=30000)
+    assert r.status in (301, 302, 307, 308), f"http:// answered {r.status}, expected a redirect"
+    assert r.headers.get("location", "").startswith("https://")
 
 
 # ------------------------------------------------------------------ AC-14 / NFR-04 / NFR-06
