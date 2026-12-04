@@ -1,0 +1,21 @@
+flowchart LR
+  V(("Visitor"))
+  T(("Teacher / recruiter"))
+  A(("Author"))
+  subgraph S["Personal website"]
+    UC1(["Choose / switch language"])
+    UC2(["Browse education & learning"])
+    UC3(["View projects"])
+    UC4(["Read life & plans"])
+    UC5(["Send contact message"])
+    UC6(["Validate form input"])
+    UC7(["Build & deploy release"])
+  end
+  V --> UC1
+  V --> UC3
+  V --> UC4
+  V --> UC5
+  T --> UC2
+  T --> UC3
+  UC5 -. "include" .-> UC6
+  A --> UC7

@@ -1,0 +1,56 @@
+classDiagram
+  direction LR
+  class ContentFile {
+    <<JSON: content/en|ru|kk.json>>
+    meta: lang, label, name
+    nav: labels
+    pages: title, description, sections
+    form: labels, errors
+  }
+  class SiteConfig {
+    <<JSON: content/site.json>>
+    languages[]
+    pages[]
+    contact: email, github
+  }
+  class BuildScript {
+    <<build.py>>
+    load_content()
+    check_keys()
+    render_page(lang, page)
+    copy_assets()
+    build()
+  }
+  class Templates {
+    <<Jinja2: templates/>>
+    base.html
+    partials: header, footer, switcher
+    pages: home, education, learning, projects, life, plans, contact
+  }
+  class StaticAssets {
+    <<src/assets>>
+    style.css
+    main.js
+    photo.webp
+  }
+  class PublicRelease {
+    <<public/ → htdocs>>
+    index.html, 404.html, .htaccess
+    folders kk/ ru/ en/ (7 pages each)
+    assets/
+  }
+  class MainJS {
+    <<main.js>>
+    detectLanguage()
+    rememberLanguage()
+    toggleMenu()
+    validateForm()
+    buildMailto()
+    revealOnScroll()
+  }
+  BuildScript --> ContentFile : reads
+  BuildScript --> SiteConfig : reads
+  BuildScript --> Templates : renders
+  BuildScript --> StaticAssets : copies
+  BuildScript --> PublicRelease : writes
+  PublicRelease *-- MainJS

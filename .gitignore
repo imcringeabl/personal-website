@@ -1,0 +1,11 @@
+public/
+__pycache__/
+*.pyc
+.env
+.env.*
+ftp*.json
+.vscode/sftp.json
+node_modules/
+test-results/
+tests/screenshots/
+*.zip

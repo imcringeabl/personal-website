@@ -1,0 +1,16 @@
+flowchart TD
+  R["/ (index.html)<br/>language chooser + auto-detect"] --> KK["/kk/"]
+  R --> RU["/ru/"]
+  R --> EN["/en/"]
+  subgraph L["Each language folder: same 7 pages"]
+    H["index.html — Home"] --> ED["education.html — Education"]
+    H --> LE["learning.html — Learning"]
+    H --> PR["projects.html — Projects"]
+    H --> LI["life.html — Life"]
+    H --> PL["plans.html — Plans"]
+    H --> CO["contact.html — Contact + privacy"]
+  end
+  KK --> H
+  RU --> H
+  EN --> H
+  R -.-> E404["404.html (three languages)"]

@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor U as Visitor
+  participant B as Browser
+  participant S as InfinityFree (Apache)
+  participant J as main.js
+  U->>B: open https://site/
+  B->>S: GET /
+  S-->>B: index.html (chooser, UTF-8)
+  B->>J: run language detection
+  J->>J: read localStorage "lang" (try/catch)
+  alt saved choice exists
+    J-->>B: location.replace("/{saved}/")
+  else no choice
+    J->>J: navigator.languages → kk / ru / en (default en)
+    J-->>B: location.replace("/{lang}/")
+  end
+  B->>S: GET /ru/index.html
+  S-->>B: page with lang="ru" + hreflang links
+  U->>B: click "ҚАЗ" in switcher on projects.html
+  B->>J: click handler saves "kk"
+  B->>S: GET /kk/projects.html
+  S-->>B: same page in Kazakh
