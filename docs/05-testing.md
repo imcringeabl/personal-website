@@ -73,4 +73,4 @@ See `docs/07-launch-reflection.md` §3 for the results on the live URL (HTTPS re
 | Authentication | Not used (exclusion E-01) — no private content | docs/01 |
 | Graceful failure | Works without JavaScript (plain links on root, `mailto:` fallback link); `localStorage` errors caught; custom 404; build stops with a clear message on bad content | AC-03 no-JS, AC-10, AC-15 |
 | Privacy | No trackers/CDNs, same-origin requests only, photo without EXIF, hashed ID check | AC-09, AC-14 |
-| Backup of source | GitHub repository + release tag `v1.0`; `release.zip` of `public/`; local copy | docs/07 |
+| Backup of source | GitHub repository + release tag `v1.0`; `deploy` branch = exact live files; local copy | docs/07 |

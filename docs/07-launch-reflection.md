@@ -66,7 +66,7 @@ Tester: another person (not the author), without help from the author; the teste
 
 - InfinityFree shows a JavaScript security check (`__test` cookie) on the first visit; clients without JavaScript or cookies (some bots, `curl`) see the check page instead of the site. This is outside the author's control and is mentioned in the privacy statement.
 - The free plan has no outgoing e-mail, so the contact form uses `mailto:` (DD-02); visitors without an e-mail program can copy the address shown below the form.
-- Free hosting has daily hit/CPU limits and no uptime guarantee; source code and `release.zip` in GitHub are the backup (risk R-04).
+- Free hosting has daily hit/CPU limits and no uptime guarantee; the source code (tag `v1.0`) and the `deploy` branch in GitHub are the backup (risk R-04).
 - A browser that opened the empty site before launch may show the cached InfinityFree welcome page at `/` once (D-10); a reload fixes it.
 - The free SSL certificate must be renewed by the host; HSTS is kept short (300 s) to avoid locking visitors out if renewal fails.
 
