@@ -130,6 +130,7 @@ Timeboxes: **Iteration 1 — 04.12.2026**, **Iteration 2 — 05.12–06.12.2026*
 | B-11a | InfinityFree account, subdomain, SSL, first upload | NFR-09 | Must | 1–2 (as early as possible) |
 | B-11b | Deployed-site checks, release tag, launch evidence | T8, AC-11 | Must | 2 |
 | B-12 | Dark theme toggle, extra language | — | Won't (this release) | — |
+| B-13 | Professional proof-reading of the Kazakh text (from manual user test M-08) | NFR-08 | Could | next release |
 
 ### Iteration log
 

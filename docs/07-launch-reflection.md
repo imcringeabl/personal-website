@@ -44,7 +44,23 @@ Checked on **04.12.2026** in a real browser (Chromium-based built-in browser of 
 
 ## 4. Manual user test
 
-{{MANUAL_TEST}}
+Performed on **06.12.2026** with the checklist `docs/manual-user-test-checklist.md` against `https://kamaliyev.gt.tc`.
+Tester: another person (not the author), without help from the author; the tester's name is not published. Devices: a smartphone and a computer.
+
+| # | Task | Expected | Result |
+|---|---|---|---|
+| M-01 | Open the site; which language opened? | Device language | Phone: **English**; computer: **Russian** — each followed the device/browser language ✅ |
+| M-02 | Find the author's school | School-gymnasium No. 200 | Found "School-gymnasium No. 200" ✅ |
+| M-03 | Switch language on Projects | Same page, other language | "Everything switches" ✅ |
+| M-04 | Open the mobile menu, go to Plans | Menu works | Opens ✅ |
+| M-05 | Press "Send" on the empty form | Error messages | Errors shown ✅ |
+| M-06 | Fill the form correctly and send | E-mail app opens with the text | Works ✅ |
+| M-07 | Keyboard only (Tab) on the computer | Skip link first, visible focus | Works ✅ |
+| M-08 | Read the Kazakh home page | Natural Kazakh, correct letters | "Everything is correct; it could be even better, but it is acceptable" ✅ (no concrete error named) |
+| M-09 | Open a non-existing address | 404 page | 404 page shown ✅ |
+| M-10 | Free comment | — | "Convenient — works like a normal portfolio site" |
+
+**Result:** 10/10 tasks completed without help; no defects found. The only suggestion (M-08: Kazakh wording "could be even better") has no concrete error, so it was added to the backlog as *B-13 — professional proof-reading of the Kazakh text* (Could) instead of a change before release.
 
 ## 5. Hosting limitations (known)
 

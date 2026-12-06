@@ -8,7 +8,7 @@
 | Automated accessibility | axe-core 4.14.1 injected by Playwright | every generated page | WCAG 2.1 A/AA rules, critical + serious = fail |
 | Build check | `build.py` key checker | every build | missing / empty / wrong-length translations |
 | Deployed-site checks | Playwright (AC-11) + built-in browser checks | `https://<subdomain>` | HTTPS redirect, headers, UTF-8, every language, assets, 404, mobile |
-| Manual user test | checklist `docs/manual-user-test-checklist.md` | phone + computer | 10 tasks done by another person |
+| Manual user test | checklist `docs/manual-user-test-checklist.md` | phone + computer | 10 tasks done by another person — 10/10 passed (docs/07 §4) |
 | Code review | AI agent (E6) + author verification | repository | requirements, security, accessibility, maintainability (docs/06) |
 
 Command: `python3 -m pytest -q tests` → raw results in `docs/test-results/junit.xml` and `summary.txt`.
@@ -59,7 +59,7 @@ See `docs/07-launch-reflection.md` §3 for the results on the live URL (HTTPS re
 | D-08 | Agentic review R-13 | Line breaks in mailto body were LF only | CRLF per RFC 6068; AC-07 expectation updated | same |
 | D-09 | Author review of AI content | Kazakh terms (болжам/гипотеза, таңдама/іріктеме), "no cookies" claim not true on InfinityFree | Text corrected in kk/ru/en | `fix(content): author review` |
 | D-10 | Deployed-site check | `/` showed the host's old welcome page from the browser cache of a pre-launch visit | Server already correct (`Cache-Control: no-cache` on HTML); documented as hosting limitation | — |
-| D-11… | Manual user test | see `docs/07-launch-reflection.md` §4 | | |
+| — | Manual user test (06.12.2026) | No defects: 10/10 tasks passed on phone and computer (docs/07 §4); suggestion to polish Kazakh wording → backlog B-13 | — | — |
 
 ## 5. Security and dependability review
 
